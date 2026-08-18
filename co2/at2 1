@@ -1,0 +1,45 @@
+import nltk
+from nltk import CFG
+
+def parse_cfg(sentence):
+    grammar = CFG.fromstring("""
+        S -> NP VP
+        NP -> Det N
+        VP -> V NP
+        Det -> 'the' | 'a'
+        N -> 'student' | 'teacher' | 'book'
+        V -> 'reads' | 'likes'
+    """)
+    
+    # Initialize the ChartParser[cite: 1]
+    parser = nltk.ChartParser(grammar)
+    tokens = sentence.strip().lower().split()
+    
+    try:
+        # Generate parse trees[cite: 1]
+        trees = list(parser.parse(tokens))
+        if trees:
+            return trees[0]  # Return the valid parse tree[cite: 1]
+        else:
+            return "Invalid Sentence"
+    except ValueError:
+        return "Invalid Sentence"
+
+test_sentences = [
+    "the student reads a book",
+    "a teacher likes the book",
+    "student reads book",
+    "the book likes a teacher",
+    "reads the student book"
+]
+
+print("--- Experiment 1 Results ---")
+for sent in test_sentences:
+    result = parse_cfg(sent)
+    print(f"Input: '{sent}'")
+    if isinstance(result, nltk.Tree):
+        print("Output: Valid Parse Tree")
+        result.pretty_print()
+    else:
+        print(f"Output: {result}")
+    print("-" * 30)
