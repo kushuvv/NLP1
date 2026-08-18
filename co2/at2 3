@@ -1,0 +1,35 @@
+import nltk
+from nltk import PCFG
+
+def sentence_probability(sentence):
+    pcfg_grammar = PCFG.fromstring("""
+        S -> NP VP [1.0]
+        NP -> 'John' [0.6] | 'Mary' [0.4]
+        VP -> 'runs' [0.5] | 'walks' [0.5]
+    """)
+    
+    # Initialize ViterbiParser for PCFG[cite: 1]
+    parser = nltk.ViterbiParser(pcfg_grammar)
+    tokens = sentence.strip().split()
+    
+    try:
+        parses = list(parser.parse(tokens))
+        if parses:
+            return round(parses[0].prob(), 2)
+        else:
+            return 0.00
+    except ValueError:
+        return 0.00
+
+test_sentences_pcfg = [
+    "John runs",
+    "John walks",
+    "Mary runs",
+    "Mary walks",
+    "Peter runs"
+]
+
+print("--- Experiment 3 Results ---")
+for sent in test_sentences_pcfg:
+    prob = sentence_probability(sent)
+    print(f"Input: '{sent}' => Probability: {prob:.2f}")
