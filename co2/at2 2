@@ -1,0 +1,37 @@
+def check_agreement(subject, verb):
+    features = {
+        "he":    {"num": "singular", "person": "third"},
+        "she":   {"num": "singular", "person": "third"},
+        "it":    {"num": "singular", "person": "third"},
+        "they":  {"num": "plural",   "person": "third"},
+        
+        # Verbs[cite: 1]
+        "runs":   {"num": "singular", "type": "verb"},
+        "writes": {"num": "singular", "type": "verb"},
+        "run":    {"num": "plural",   "type": "verb"},
+        "write":  {"num": "plural",   "type": "verb"}
+    }
+    
+    subj_lower = subject.lower()
+    verb_lower = verb.lower()
+    
+    if subj_lower not in features or verb_lower not in features:
+        return False
+        
+    subj_feat = features[subj_lower]
+    verb_feat = features[verb_lower]
+    
+    return subj_feat["num"] == verb_feat["num"]
+
+test_cases_exp2 = [
+    ("he", "runs"),
+    ("he", "run"),
+    ("they", "run"),
+    ("they", "writes"),
+    ("she", "writes")
+]
+
+print("--- Experiment 2 Results ---")
+for subj, vrb in test_cases_exp2:
+    result = check_agreement(subj, vrb)
+    print(f"Subject: '{subj}', Verb: '{vrb}' => Agreement: {result}")
