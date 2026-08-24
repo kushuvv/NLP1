@@ -1,0 +1,7 @@
+rules = {
+    "S -> NP VP": 1.0,
+    "NP -> I": 0.8,
+    "VP -> run": 0.9
+}
+
+print("Sentence Probability:", 1.0 * 0.8 * 0.9
