@@ -1,0 +1,13 @@
+import re
+text = "My phone number is 9876543210 and my email is abc@gmail.com"
+phone = re.search(r"\d{10}", text)
+if phone:
+    print("Phone Number Found:", phone.group())
+else:
+    print("Phone Number Not Found")
+email = re.search(r"\S+@\S+", text)
+
+if email:
+    print("Email Found:", email.group())
+else:
+    print("Email Not Found")
