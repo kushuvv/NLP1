@@ -1,0 +1,6 @@
+sentence = "I run"
+
+if sentence == "I run":
+    print("Parsed Successfully")
+else:
+    print("Parsing Failed")
