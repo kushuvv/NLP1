@@ -1,0 +1,23 @@
+import nltk
+from nltk.tag import RegexpTagger
+
+patterns = [
+    (r'.*ing$', 'VBG'),
+    (r'.*ed$', 'VBD'),
+    (r'.*ly$', 'RB'),
+    (r'.*ness$', 'NN'),
+    (r'.*ment$', 'NN'),
+    (r'.*s$', 'NNS'),
+    (r'.*', 'NN')
+]
+
+tagger = RegexpTagger(patterns)
+
+sentence = "The boy is running quickly"
+
+words = nltk.word_tokenize(sentence)
+
+tags = tagger.tag(words)
+
+for word, tag in tags:
+    print(word, "->", tag)
