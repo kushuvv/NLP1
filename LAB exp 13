@@ -1,0 +1,8 @@
+tree = {
+    "S": {
+        "NP": "I",
+        "VP": "run"
+    }
+}
+
+print(tree)
