@@ -1,0 +1,19 @@
+import nltk
+from nltk.stem import PorterStemmer
+
+stemmer = PorterStemmer()
+
+words = [
+    "playing",
+    "played",
+    "plays",
+    "player",
+    "studies",
+    "studying",
+    "connected",
+    "connection",
+    "easily"
+]
+
+for word in words:
+    print(word, "->", stemmer.stem(word))
