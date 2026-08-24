@@ -1,0 +1,33 @@
+import random
+import re
+from collections import defaultdict
+
+text = """
+Natural language processing is a field of artificial intelligence.
+Natural language processing helps computers understand human language.
+Artificial intelligence is used in many applications.
+"""
+
+words = re.findall(r'\b\w+\b', text.lower())
+
+bigrams = defaultdict(list)
+
+for i in range(len(words) - 1):
+    bigrams[words[i]].append(words[i + 1])
+
+
+def generate_text(start_word, length=20):
+    word = start_word.lower()
+    result = [word]
+
+    for i in range(length - 1):
+        if word not in bigrams:
+            break
+
+        word = random.choice(bigrams[word])
+        result.append(word)
+
+    return " ".join(result)
+
+
+print(generate_text("natural", 15))
