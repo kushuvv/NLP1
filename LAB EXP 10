@@ -1,0 +1,36 @@
+import nltk
+
+sentence = "The dog is running quickly"
+
+words = nltk.word_tokenize(sentence)
+
+tags = [(word, "NN") for word in words]
+
+print("Initial Tags")
+
+for word, tag in tags:
+    print(word, "->", tag)
+
+transformed_tags = []
+
+for word, tag in tags:
+
+    if word.lower() in ["the", "a", "an"]:
+        tag = "DT"
+
+    elif word.lower().endswith("ing"):
+        tag = "VBG"
+
+    elif word.lower().endswith("ly"):
+        tag = "RB"
+
+    elif word.lower() in ["is", "am", "are", "was", "were"]:
+        tag = "VB"
+
+    transformed_tags.append((word, tag))
+
+
+print("\nAfter Transformation")
+
+for word, tag in transformed_tags:
+    print(word, "->", tag)
