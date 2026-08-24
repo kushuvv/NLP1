@@ -1,0 +1,10 @@
+text = "Sundar Pichai is the CEO of Google."
+
+entities = {
+    "Sundar Pichai": "PERSON",
+    "Google": "ORG"
+}
+
+for word, label in entities.items():
+    if word in text:
+        print(word, label)
