@@ -1,0 +1,42 @@
+import random
+
+training_data = [
+    ("the", "DT"),
+    ("a", "DT"),
+    ("dog", "NN"),
+    ("cat", "NN"),
+    ("runs", "VB"),
+    ("eats", "VB"),
+    ("big", "JJ"),
+    ("small", "JJ"),
+    ("happy", "JJ")
+]
+
+word_tags = {}
+
+for word, tag in training_data:
+    if word not in word_tags:
+        word_tags[word] = []
+
+    word_tags[word].append(tag)
+
+
+def stochastic_tagger(sentence):
+    words = sentence.lower().split()
+    result = []
+
+    for word in words:
+        if word in word_tags:
+            tag = random.choice(word_tags[word])
+        else:
+            tag = "NN"
+
+        result.append((word, tag))
+
+    return result
+
+
+sentence = "the big dog runs"
+
+for word, tag in stochastic_tagger(sentence):
+    print(word, "->", tag)
