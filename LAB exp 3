@@ -1,0 +1,35 @@
+import nltk
+from nltk.stem import SnowballStemmer
+
+stemmer = SnowballStemmer("english")
+
+words = [
+    "playing",
+    "played",
+    "plays",
+    "cats",
+    "running",
+    "happily",
+    "studies"
+]
+
+for word in words:
+    stem = stemmer.stem(word)
+
+    if word.endswith("ing"):
+        suffix = "ing"
+    elif word.endswith("ed"):
+        suffix = "ed"
+    elif word.endswith("ly"):
+        suffix = "ly"
+    elif word.endswith("ies"):
+        suffix = "ies"
+    elif word.endswith("s"):
+        suffix = "s"
+    else:
+        suffix = "None"
+
+    print("Word:", word)
+    print("Stem:", stem)
+    print("Suffix:", suffix)
+    print()
